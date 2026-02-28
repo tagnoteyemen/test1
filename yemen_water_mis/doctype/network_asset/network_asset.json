@@ -1,0 +1,255 @@
+{
+    "doctype": "DocType",
+    "name": "Network Asset",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "NASSET-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "asset_name",
+            "fieldtype": "Data",
+            "label": "اسم/رقم الأصل",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "asset_type",
+            "fieldtype": "Select",
+            "label": "نوع الأصل",
+            "reqd": 1,
+            "in_list_view": 1,
+            "options": "Main Pipe\nSecondary Pipe\nService Pipe\nPump\nGenerator\nValve\nReservoir\nLift Pipe\nWater Meter\nElectricity Meter\nPressure Gauge\nChlorine Dosing Unit\nWastewater Pipe\nWastewater Pump\nTreatment Plant"
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "branch",
+            "fieldtype": "Link",
+            "label": "الفرع",
+            "options": "Water Branch"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Operational\nFaulty\nUnder Maintenance\nDecommissioned\nNew",
+            "default": "Operational",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "condition_rating",
+            "fieldtype": "Select",
+            "label": "تقييم الحالة",
+            "options": "Excellent\nGood\nFair\nPoor\nCritical",
+            "default": "Good"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "manufacturer",
+            "fieldtype": "Data",
+            "label": "الشركة المصنعة"
+        },
+        {
+            "fieldname": "model",
+            "fieldtype": "Data",
+            "label": "الموديل"
+        },
+        {
+            "fieldname": "serial_number",
+            "fieldtype": "Data",
+            "label": "الرقم التسلسلي"
+        },
+        {
+            "fieldname": "installation_date",
+            "fieldtype": "Date",
+            "label": "تاريخ التركيب"
+        },
+        {
+            "fieldname": "warranty_expiry",
+            "fieldtype": "Date",
+            "label": "انتهاء الضمان"
+        },
+        {
+            "fieldname": "last_maintenance_date",
+            "fieldtype": "Date",
+            "label": "آخر صيانة"
+        },
+        {
+            "fieldname": "next_maintenance_date",
+            "fieldtype": "Date",
+            "label": "موعد الصيانة القادم"
+        },
+        {
+            "fieldname": "country_of_origin",
+            "fieldtype": "Data",
+            "label": "بلد المنشأ"
+        },
+        {
+            "fieldname": "operating_hours",
+            "fieldtype": "Float",
+            "label": "ساعات التشغيل"
+        },
+        {
+            "fieldname": "fuel_consumption_rate",
+            "fieldtype": "Float",
+            "label": "معدل استهلاك الوقود (لتر/ساعة)"
+        },
+        {
+            "fieldname": "energy_consumption_kwh",
+            "fieldtype": "Float",
+            "label": "متوسط استهلاك الطاقة (kWh)"
+        },
+        {
+            "fieldname": "pump_fans",
+            "fieldtype": "Int",
+            "label": "عدد المراوح (للمضخات)"
+        },
+        {
+            "fieldname": "lifting_pipes_data",
+            "fieldtype": "Small Text",
+            "label": "بيانات أنابيب الرفع"
+        },
+        {
+            "fieldname": "cables_data",
+            "fieldtype": "Small Text",
+            "label": "بيانات الكابلات"
+        },
+        {
+            "fieldname": "sec_specs",
+            "fieldtype": "Section Break",
+            "label": "المواصفات التقنية"
+        },
+        {
+            "fieldname": "material",
+            "fieldtype": "Select",
+            "label": "المادة",
+            "options": "\nPVC\nHDPE\nDI (Ductile Iron)\nCI (Cast Iron)\nSteel\nGRP\nConcrete"
+        },
+        {
+            "fieldname": "diameter_mm",
+            "fieldtype": "Float",
+            "label": "القطر (مم)"
+        },
+        {
+            "fieldname": "length_m",
+            "fieldtype": "Float",
+            "label": "الطول (م)"
+        },
+        {
+            "fieldname": "capacity",
+            "fieldtype": "Float",
+            "label": "السعة / القدرة"
+        },
+        {
+            "fieldname": "capacity_unit",
+            "fieldtype": "Select",
+            "label": "وحدة السعة",
+            "options": "m³\nkW\nkVA\nm³/hr\nbar"
+        },
+        {
+            "fieldname": "pressure_rating",
+            "fieldtype": "Float",
+            "label": "ضغط التشغيل (بار)"
+        },
+        {
+            "fieldname": "sec_gis",
+            "fieldtype": "Section Break",
+            "label": "الموقع الجغرافي"
+        },
+        {
+            "fieldname": "gis_latitude",
+            "fieldtype": "Float",
+            "label": "خط العرض"
+        },
+        {
+            "fieldname": "gis_longitude",
+            "fieldtype": "Float",
+            "label": "خط الطول"
+        },
+        {
+            "fieldname": "zone",
+            "fieldtype": "Data",
+            "label": "المنطقة / الحي"
+        },
+        {
+            "fieldname": "street",
+            "fieldtype": "Data",
+            "label": "الشارع"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات"
+        },
+        {
+            "fieldname": "asset_photo",
+            "fieldtype": "Attach Image",
+            "label": "صورة الأصل"
+        },
+        {
+            "fieldname": "documents",
+            "fieldtype": "Attach",
+            "label": "ملفات ووثائق"
+        },
+        {
+            "fieldname": "executing_contractor",
+            "fieldtype": "Data",
+            "label": "المقاول المنفذ"
+        },
+        {
+            "fieldname": "installation_status",
+            "fieldtype": "Select",
+            "label": "حالة التنفيذ",
+            "options": "Design Plan\nUnder Construction\nImplemented\nTo be Replaced"
+        },
+        {
+            "fieldname": "design_plan",
+            "fieldtype": "Link",
+            "label": "المخطط التصميمي",
+            "options": "Network Design Plan"
+        },
+        {
+            "fieldname": "capital_cost",
+            "fieldtype": "Currency",
+            "label": "التكلفة الرأسمالية"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

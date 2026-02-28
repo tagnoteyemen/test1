@@ -1,0 +1,93 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 15:20:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "DIST-LOG-.YYYY.-"
+        },
+        {
+            "fieldname": "schedule",
+            "fieldtype": "Link",
+            "label": "الجدول المرتبط",
+            "options": "Distribution Schedule",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "area",
+            "fieldtype": "Link",
+            "label": "المنطقة",
+            "options": "Distribution Area",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "start_time",
+            "fieldtype": "Datetime",
+            "label": "وقت الفتح",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "end_time",
+            "fieldtype": "Datetime",
+            "label": "وقت الإغلاق",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "main_meter",
+            "fieldtype": "Link",
+            "label": "العداد الرئيسي للمنطقة",
+            "options": "Network Asset",
+            "description": "يجب أن يكون نوعه Water Meter"
+        },
+        {
+            "fieldname": "start_reading",
+            "fieldtype": "Float",
+            "label": "قراءة البداية (م³)"
+        },
+        {
+            "fieldname": "end_reading",
+            "fieldtype": "Float",
+            "label": "قراءة النهاية (م³)"
+        },
+        {
+            "fieldname": "total_m3",
+            "fieldtype": "Float",
+            "label": "إجمالي الكمية (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "sec_controls",
+            "section_break": "التحكم بالمحابس"
+        },
+        {
+            "fieldname": "main_valves",
+            "fieldtype": "Table",
+            "label": "المحابس المشغلة",
+            "options": "Distribution Valve Link"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Water Distribution Log",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "start_time",
+    "sort_order": "DESC"
+}

@@ -1,0 +1,77 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 17:10:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "KPI-LOG-.YYYY.-"
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "الأصل (بئر/مضخة/محطة)",
+            "options": "Network Asset",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "timestamp",
+            "fieldtype": "Datetime",
+            "label": "وقت القراءة",
+            "default": "Now",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "voltage",
+            "fieldtype": "Float",
+            "label": "الجهد (Voltage)"
+        },
+        {
+            "fieldname": "ampere",
+            "fieldtype": "Float",
+            "label": "التيار (Ampere)"
+        },
+        {
+            "fieldname": "pressure",
+            "fieldtype": "Float",
+            "label": "الضغط (Bar)"
+        },
+        {
+            "fieldname": "water_level",
+            "fieldtype": "Float",
+            "label": "منسوب المياه (m)"
+        },
+        {
+            "fieldname": "frequency",
+            "fieldtype": "Float",
+            "label": "التردد (Hz)"
+        },
+        {
+            "fieldname": "temperature",
+            "fieldtype": "Float",
+            "label": "درجة الحرارة (C°)"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Technical KPI Log",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "timestamp",
+    "sort_order": "DESC"
+}

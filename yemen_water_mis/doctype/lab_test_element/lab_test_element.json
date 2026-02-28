@@ -1,0 +1,71 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 19:00:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "element_name",
+            "fieldtype": "Data",
+            "label": "العنصر / المعامل",
+            "in_list_view": 1,
+            "reqd": 1
+        },
+        {
+            "fieldname": "unit",
+            "fieldtype": "Data",
+            "label": "الوحدة",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "analysis_method",
+            "fieldtype": "Link",
+            "label": "طريقة التحليل",
+            "options": "Lab Analysis Method"
+        },
+        {
+            "fieldname": "result_value",
+            "fieldtype": "Float",
+            "label": "القيمة المكتشفة",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "ref_low",
+            "fieldtype": "Float",
+            "label": "الحد الأدنى"
+        },
+        {
+            "fieldname": "ref_high",
+            "fieldtype": "Float",
+            "label": "الحد الأعلى"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "النتيجة",
+            "options": "Normal\nElevated\nCritical",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "device_used",
+            "fieldtype": "Link",
+            "label": "الجهاز المستخدم",
+            "options": "Lab Device"
+        },
+        {
+            "fieldname": "preparation_req",
+            "fieldtype": "Small Text",
+            "label": "طريقة التحضير"
+        },
+        {
+            "fieldname": "is_calculated",
+            "fieldtype": "Check",
+            "label": "عنصر محتسب",
+            "default": 0
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Lab Test Element"
+}

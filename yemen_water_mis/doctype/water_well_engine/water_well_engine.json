@@ -1,0 +1,95 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 14:10:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "WELL-ENG-.YYYY.-"
+        },
+        {
+            "fieldname": "engine_name",
+            "fieldtype": "Data",
+            "label": "اسم المحرك",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "engine_type",
+            "fieldtype": "Select",
+            "label": "نوع المحرك",
+            "options": "Electric\nDiesel\nHybrid",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "model",
+            "fieldtype": "Data",
+            "label": "الموديل"
+        },
+        {
+            "fieldname": "capacity_kw",
+            "fieldtype": "Float",
+            "label": "القدرة (كيلوواط)"
+        },
+        {
+            "fieldname": "manufacturer",
+            "fieldtype": "Data",
+            "label": "الشركة المصنعة"
+        },
+        {
+            "fieldname": "country_of_origin",
+            "fieldtype": "Data",
+            "label": "بلد المنشأ"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "installation_date",
+            "fieldtype": "Date",
+            "label": "تاريخ التركيب"
+        },
+        {
+            "fieldname": "operation_date",
+            "fieldtype": "Date",
+            "label": "تاريخ بدء التشغيل"
+        },
+        {
+            "fieldname": "supplier",
+            "fieldtype": "Link",
+            "label": "المورد",
+            "options": "Supplier"
+        },
+        {
+            "fieldname": "serial_number",
+            "fieldtype": "Data",
+            "label": "الرقم التسلسلي"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Active\nMaintenance\nStandby\nDecommissioned",
+            "default": "Active",
+            "in_list_view": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Water Well Engine",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

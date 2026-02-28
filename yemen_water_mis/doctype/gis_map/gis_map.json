@@ -1,0 +1,91 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:map_title",
+    "creation": "2024-03-01 13:10:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "map_title",
+            "fieldtype": "Data",
+            "label": "عنوان الخريطة",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority"
+        },
+        {
+            "fieldname": "map_type",
+            "fieldtype": "Select",
+            "label": "نوع الخريطة",
+            "options": "Network Coverage\nService Areas\nMeter Locations\nPressure Zones\nLeakage Zones\nCustom",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "base_map",
+            "fieldtype": "Select",
+            "label": "الخريطة الأساسية",
+            "options": "osm\nsatellite\nterrain\narabic",
+            "default": "osm"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "center_lat",
+            "fieldtype": "Float",
+            "label": "خط العرض (مركز الخريطة)"
+        },
+        {
+            "fieldname": "center_lng",
+            "fieldtype": "Float",
+            "label": "خط الطول (مركز الخريطة)"
+        },
+        {
+            "fieldname": "zoom_level",
+            "fieldtype": "Int",
+            "label": "مستوى التكبير",
+            "default": 12
+        },
+        {
+            "fieldname": "sec_break1",
+            "fieldtype": "Section Break",
+            "label": "الطبقات المرئية"
+        },
+        {
+            "fieldname": "layers",
+            "fieldtype": "Table",
+            "label": "الطبقات (Layers)",
+            "options": "GIS Map Layer Item"
+        },
+        {
+            "fieldname": "sec_break2",
+            "fieldtype": "Section Break",
+            "label": "عرض الخريطة"
+        },
+        {
+            "fieldname": "map_viewer",
+            "fieldtype": "HTML",
+            "label": "الخريطة التفاعلية",
+            "options": "<div id='mis-map-viewer' style='height:500px;border-radius:12px;'></div>"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "GIS Map",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

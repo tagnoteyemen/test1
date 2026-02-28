@@ -1,0 +1,112 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 17:00:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "WORKSHOP-.YYYY.-"
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "المكون الفني (مضخة/محرك)",
+            "options": "Network Asset",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "entry_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الدخول للورشة",
+            "default": "Today",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "issue_desc",
+            "fieldtype": "Small Text",
+            "label": "وصف المشكلة الفنية",
+            "reqd": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Received\nIn Progress\nTesting\nReady\nReturned to Site",
+            "default": "Received",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "technician",
+            "fieldtype": "Link",
+            "label": "الفني المسؤول",
+            "options": "User",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "sec_work",
+            "section_break": "تفاصيل العمل الفني"
+        },
+        {
+            "fieldname": "work_carried_out",
+            "fieldtype": "Long Text",
+            "label": "الإجراءات الفنية المتخذة"
+        },
+        {
+            "fieldname": "parts_replaced",
+            "fieldtype": "Table",
+            "label": "قطع الغيار المستبدلة",
+            "options": "Workshop Part Link"
+        },
+        {
+            "fieldname": "sec_tests",
+            "section_break": "اختبارات الأداء (Electromechanical Tests)"
+        },
+        {
+            "fieldname": "insulation_res",
+            "fieldtype": "Float",
+            "label": "مقاومة العزل (MΩ)"
+        },
+        {
+            "fieldname": "no_load_amp",
+            "fieldtype": "Float",
+            "label": "تيار اللا حمل (Ampere)"
+        },
+        {
+            "fieldname": "sec_history",
+            "section_break": "التوثيق التاريخي"
+        },
+        {
+            "fieldname": "completion_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الإتمام"
+        },
+        {
+            "fieldname": "total_cost",
+            "fieldtype": "Currency",
+            "label": "التكلفة الإجمالية",
+            "read_only": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Workshop Maintenance Entry",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "entry_date",
+    "sort_order": "DESC"
+}

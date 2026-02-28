@@ -1,0 +1,122 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 15:10:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "DIST-SCH-.YYYY.-"
+        },
+        {
+            "fieldname": "area",
+            "fieldtype": "Link",
+            "label": "المنطقة المستهدفة",
+            "options": "Distribution Area",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1
+        },
+        {
+            "fieldname": "planned_start",
+            "fieldtype": "Datetime",
+            "label": "بداية التوزيع المخطط",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "planned_end",
+            "fieldtype": "Datetime",
+            "label": "نهاية التوزيع المخطط",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Draft\nScheduled\nNotified\nExecuting\nCompleted\nPostponed\nCancelled",
+            "default": "Draft",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "estimated_m3",
+            "fieldtype": "Float",
+            "label": "الكمية المتوقعة (م³)"
+        },
+        {
+            "fieldname": "valve_operator",
+            "fieldtype": "Link",
+            "label": "المسؤول عن المحابس",
+            "options": "User"
+        },
+        {
+            "fieldname": "sec_notifications",
+            "section_break": "التنبيهات"
+        },
+        {
+            "fieldname": "notify_citizens",
+            "fieldtype": "Check",
+            "label": "تنبيه المواطنين عبر التطبيق/SMS",
+            "default": 0
+        },
+        {
+            "fieldname": "notification_msg",
+            "fieldtype": "Small Text",
+            "label": "نص التنبيه"
+        },
+        {
+            "fieldname": "sec_eval",
+            "section_break": "التقييم (Planned vs Actual)"
+        },
+        {
+            "fieldname": "actual_start",
+            "fieldtype": "Datetime",
+            "label": "بداية التوزيع الفعلية",
+            "read_only": 1
+        },
+        {
+            "fieldname": "actual_end",
+            "fieldtype": "Datetime",
+            "label": "نهاية التوزيع الفعلية",
+            "read_only": 1
+        },
+        {
+            "fieldname": "actual_m3",
+            "fieldtype": "Float",
+            "label": "الكمية الموزعة فعلياً (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "variance_reason",
+            "fieldtype": "Small Text",
+            "label": "أسباب الاختلاف / التبريرات"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Distribution Schedule",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "planned_start",
+    "sort_order": "ASC"
+}

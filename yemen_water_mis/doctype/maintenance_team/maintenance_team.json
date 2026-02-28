@@ -1,0 +1,100 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:team_name",
+    "creation": "2024-03-01 18:05:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "team_name",
+            "fieldtype": "Data",
+            "label": "اسم الفريق",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "team_leader",
+            "fieldtype": "Link",
+            "label": "قائد الفريق",
+            "options": "User",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "vehicle_no",
+            "fieldtype": "Data",
+            "label": "رقم المركبة"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Available\nOn Mission\nIn Workshop\nResting",
+            "default": "Available",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "specialization",
+            "fieldtype": "Select",
+            "label": "التخصص",
+            "options": "Pipes Repair\nMechanical\nElectrical\nMeter Lab\nLeakage Detection"
+        },
+        {
+            "fieldname": "sec_members",
+            "section_break": "أعضاء الفريق"
+        },
+        {
+            "fieldname": "members",
+            "fieldtype": "Table",
+            "label": "الأعضاء",
+            "options": "Maintenance Team Member"
+        },
+        {
+            "fieldname": "sec_tracking",
+            "section_break": "التتبع اللحظي (Live Tracking)"
+        },
+        {
+            "fieldname": "current_lat",
+            "fieldtype": "Float",
+            "label": "خط العرض الحالي",
+            "read_only": 1
+        },
+        {
+            "fieldname": "current_lng",
+            "fieldtype": "Float",
+            "label": "خط الطول الحالي",
+            "read_only": 1
+        },
+        {
+            "fieldname": "last_seen",
+            "fieldtype": "Datetime",
+            "label": "آخر ظهور",
+            "read_only": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Maintenance Team",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

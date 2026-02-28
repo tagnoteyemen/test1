@@ -1,0 +1,44 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 16:25:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "procedure",
+            "fieldtype": "Link",
+            "label": "الإجراء",
+            "options": "Routine Procedure",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "الأصل",
+            "options": "Network Asset",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "حالة التنفيذ",
+            "options": "Completed\nSkipped\nFailed",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "completion_time",
+            "fieldtype": "Datetime",
+            "label": "وقت الإتمام",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "comment",
+            "fieldtype": "Small Text",
+            "label": "تعليق الميدان"
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Operation Activity Item"
+}

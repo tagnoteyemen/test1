@@ -1,0 +1,36 @@
+{
+    "actions": [],
+    "autoname": "field:device_name",
+    "creation": "2024-03-01 19:30:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "device_name",
+            "fieldtype": "Data",
+            "label": "اسم الجهاز",
+            "unique": 1,
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "model",
+            "fieldtype": "Data",
+            "label": "الموديل"
+        },
+        {
+            "fieldname": "last_calibration",
+            "fieldtype": "Date",
+            "label": "آخر معايرة"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Active\nMaintenance\nOut of Order",
+            "default": "Active"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Lab Device"
+}

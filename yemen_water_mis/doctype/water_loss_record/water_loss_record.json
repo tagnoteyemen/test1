@@ -1,0 +1,125 @@
+{
+    "doctype": "DocType",
+    "name": "Water Loss Record",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "NRW-.YYYY.-"
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "zone_name",
+            "fieldtype": "Data",
+            "label": "المنطقة / الحي",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "period",
+            "fieldtype": "Data",
+            "label": "الفترة (شهر/سنة)",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "recorded_date",
+            "fieldtype": "Date",
+            "label": "تاريخ التسجيل",
+            "default": "Today"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "مستوى الفاقد",
+            "options": "Normal\nWarning\nCritical",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "produced_m3",
+            "fieldtype": "Float",
+            "label": "المياه المنتجة (م³)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "billed_m3",
+            "fieldtype": "Float",
+            "label": "المياه المفوترة (م³)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "water_loss_m3",
+            "fieldtype": "Float",
+            "label": "الفاقد (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "nrw_percentage",
+            "fieldtype": "Percent",
+            "label": "نسبة الفاقد (NRW%)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "sec_breakdown",
+            "fieldtype": "Section Break",
+            "label": "تفصيل مصادر الفاقد"
+        },
+        {
+            "fieldname": "apparent_losses_m3",
+            "fieldtype": "Float",
+            "label": "فواقد ظاهرة (سرقة / قراءات خاطئة)"
+        },
+        {
+            "fieldname": "real_losses_m3",
+            "fieldtype": "Float",
+            "label": "فواقد حقيقية (تسرب)"
+        },
+        {
+            "fieldname": "unbilled_auth_m3",
+            "fieldtype": "Float",
+            "label": "استخدام مرخص غير مفوتر"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات وأسباب"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "recorded_date",
+    "sort_order": "DESC"
+}

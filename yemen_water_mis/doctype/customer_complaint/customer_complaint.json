@@ -1,0 +1,157 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 18:00:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "COMP-.YYYY.-"
+        },
+        {
+            "fieldname": "subscriber",
+            "fieldtype": "Link",
+            "label": "المشترك",
+            "options": "Water Connection",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "customer_name",
+            "fieldtype": "Data",
+            "label": "اسم العميل",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "phone",
+            "fieldtype": "Data",
+            "label": "رقم الهاتف",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "complaint_type",
+            "fieldtype": "Select",
+            "label": "نوع البلاغ",
+            "options": "Leakage\nNo Water\nBroken Pipe\nMeter Issue\nBilling Error\nWater Quality\nSewage Blockage",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1
+        },
+        {
+            "fieldname": "branch",
+            "fieldtype": "Link",
+            "label": "الفرع/المنطقة",
+            "options": "Water Branch"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Open\nAssigned\nInspected\nIn Progress\nResolved\nClosed",
+            "default": "Open",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "priority",
+            "fieldtype": "Select",
+            "label": "الأولوية",
+            "options": "Low\nMedium\nHigh\nUrgent",
+            "default": "Medium",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "reported_via",
+            "fieldtype": "Select",
+            "label": "وسيلة الإبلاغ",
+            "options": "Phone\nCall Center\nWeb Portal\nMobile App\nIn Person"
+        },
+        {
+            "fieldname": "sec_location",
+            "section_break": "الموقع الجغرافي"
+        },
+        {
+            "fieldname": "gis_latitude",
+            "fieldtype": "Float",
+            "label": "خط العرض"
+        },
+        {
+            "fieldname": "gis_longitude",
+            "fieldtype": "Float",
+            "label": "خط الطول"
+        },
+        {
+            "fieldname": "address",
+            "fieldtype": "Small Text",
+            "label": "العنوان بالتفصيل"
+        },
+        {
+            "fieldname": "sec_details",
+            "section_break": "تفاصيل المشكلة"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Long Text",
+            "label": "وصف البلاغ"
+        },
+        {
+            "fieldname": "attachment",
+            "fieldtype": "Attach Image",
+            "label": "صورة المشكلة"
+        },
+        {
+            "fieldname": "sec_actions",
+            "section_break": "الإجراءات والمعالجة"
+        },
+        {
+            "fieldname": "maintenance_order",
+            "fieldtype": "Link",
+            "label": "أمر الصيانة المرتبط",
+            "options": "Maintenance Order",
+            "read_only": 1
+        },
+        {
+            "fieldname": "assigned_team",
+            "fieldtype": "Link",
+            "label": "الفريق المكلف",
+            "options": "Maintenance Team"
+        },
+        {
+            "fieldname": "resolution_note",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات المعالجة"
+        },
+        {
+            "fieldname": "resolved_at",
+            "fieldtype": "Datetime",
+            "label": "وقت الحل",
+            "read_only": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Customer Complaint",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "creation",
+    "sort_order": "DESC"
+}

@@ -1,0 +1,381 @@
+/* ============================================================
+   Yemen Water MIS - TOMMS Module Stylesheet
+   Technical Operation & Maintenance Management System
+   ============================================================ */
+
+/* ---- TOMMS Dashboard Layout ---- */
+.tomms-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+/* ---- KPI Cards ---- */
+.tomms-kpi-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #eef0f5;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.tomms-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(46, 134, 171, 0.18);
+}
+
+.tomms-kpi-card .kpi-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--kpi-color, #2E86AB);
+}
+
+.tomms-kpi-card .kpi-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.tomms-kpi-card .kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--kpi-color, #2E86AB);
+    line-height: 1;
+}
+
+.tomms-kpi-card .kpi-unit {
+    font-size: 12px;
+    color: #aaa;
+    margin-right: 4px;
+}
+
+.tomms-kpi-card .kpi-label {
+    font-size: 12px;
+    color: #777;
+    margin-top: 6px;
+}
+
+.tomms-kpi-card .kpi-trend {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.kpi-trend.up {
+    color: #2ECC71;
+}
+
+.kpi-trend.down {
+    color: #E74C3C;
+}
+
+/* Color variants */
+.tomms-kpi-card.wells {
+    --kpi-color: #2E86AB;
+}
+
+.tomms-kpi-card.assets {
+    --kpi-color: #9B59B6;
+}
+
+.tomms-kpi-card.maintenance {
+    --kpi-color: #E67E22;
+}
+
+.tomms-kpi-card.nrw {
+    --kpi-color: #E74C3C;
+}
+
+.tomms-kpi-card.production {
+    --kpi-color: #2ECC71;
+}
+
+.tomms-kpi-card.quality {
+    --kpi-color: #1ABC9C;
+}
+
+/* ---- Well Status Grid ---- */
+.tomms-wells-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.tomms-well-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #eee;
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.tomms-well-card:hover {
+    border-color: #2E86AB;
+    box-shadow: 0 6px 20px rgba(46, 134, 171, 0.15);
+    transform: translateY(-2px);
+}
+
+.tomms-well-card .well-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #f8fafc, #e8f4f8);
+    border-bottom: 1px solid #eee;
+}
+
+.tomms-well-card .well-icon {
+    font-size: 24px;
+}
+
+.tomms-well-card .well-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #2C3E50;
+}
+
+.tomms-well-card .well-body {
+    padding: 14px 16px;
+}
+
+.tomms-well-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 4px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.tomms-well-stat:last-child {
+    border-bottom: none;
+}
+
+.tomms-well-stat .label {
+    color: #888;
+}
+
+.tomms-well-stat .value {
+    font-weight: 700;
+    color: #2C3E50;
+}
+
+/* ---- Efficiency Progress Bar ---- */
+.tomms-progress {
+    background: #f0f0f0;
+    border-radius: 8px;
+    height: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.tomms-progress-bar {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.8s ease;
+}
+
+.bar-excellent {
+    background: linear-gradient(90deg, #2ECC71, #27AE60);
+}
+
+.bar-good {
+    background: linear-gradient(90deg, #2E86AB, #1a5f7a);
+}
+
+.bar-fair {
+    background: linear-gradient(90deg, #F39C12, #E67E22);
+}
+
+.bar-poor {
+    background: linear-gradient(90deg, #E74C3C, #C0392B);
+}
+
+/* ---- Remote Control Panel ---- */
+.tomms-remote-panel {
+    background: #1a1a2e;
+    border-radius: 16px;
+    padding: 24px;
+    color: #fff;
+}
+
+.tomms-remote-panel h4 {
+    color: #4FC3F7;
+    margin-bottom: 16px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tomms-remote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.tomms-remote-btn {
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.tomms-remote-btn .btn-icon {
+    font-size: 24px;
+}
+
+.tomms-remote-btn.start {
+    background: rgba(46, 204, 113, 0.15);
+    border-color: #2ECC71;
+    color: #2ECC71;
+}
+
+.tomms-remote-btn.stop {
+    background: rgba(231, 76, 60, 0.15);
+    border-color: #E74C3C;
+    color: #E74C3C;
+}
+
+.tomms-remote-btn.valve {
+    background: rgba(52, 152, 219, 0.15);
+    border-color: #3498DB;
+    color: #3498DB;
+}
+
+.tomms-remote-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.04);
+}
+
+.tomms-remote-status {
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 12px;
+    color: #90E0EF;
+    min-height: 40px;
+}
+
+/* ---- Lab Results Table ---- */
+.tomms-lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tomms-lab-table th {
+    background: linear-gradient(135deg, #2E86AB, #1a5f7a);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: right;
+}
+
+.tomms-lab-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tomms-lab-table tr:hover td {
+    background: #f8fafc;
+}
+
+.lab-pass {
+    color: #2ECC71;
+    font-weight: 700;
+}
+
+.lab-fail {
+    color: #E74C3C;
+    font-weight: 700;
+}
+
+.lab-warning {
+    color: #F39C12;
+    font-weight: 700;
+}
+
+/* ---- Maintenance Timeline ---- */
+.tomms-maintenance-list {
+    list-style: none;
+    padding: 0;
+}
+
+.tomms-maintenance-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.tomms-maint-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.maint-Emergency {
+    background: #E74C3C;
+}
+
+.maint-Preventive {
+    background: #2ECC71;
+}
+
+.maint-Corrective {
+    background: #F39C12;
+}
+
+.maint-Inspection {
+    background: #3498DB;
+}
+
+/* ---- NRW Gauge ---- */
+.tomms-nrw-gauge {
+    position: relative;
+    width: 160px;
+    height: 80px;
+    margin: 0 auto;
+}
+
+.tomms-nrw-label {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.nrw-normal {
+    color: #2ECC71;
+}
+
+.nrw-warning {
+    color: #F39C12;
+}
+
+.nrw-critical {
+    color: #E74C3C;
+}

@@ -1,0 +1,133 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:area_name",
+    "creation": "2024-03-01 15:00:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "area_name",
+            "fieldtype": "Data",
+            "label": "اسم المنطقة",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "parent_area",
+            "fieldtype": "Link",
+            "label": "المنطقة الأب",
+            "options": "Distribution Area"
+        },
+        {
+            "fieldname": "area_level",
+            "fieldtype": "Select",
+            "label": "المستوى الإداري",
+            "options": "Zone\nNeighborhood\nGroup\nSquare",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Active\nInactive\nMaintenance",
+            "default": "Active",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "population",
+            "fieldtype": "Int",
+            "label": "عدد السكان (للتحليل)"
+        },
+        {
+            "fieldname": "total_subscribers",
+            "fieldtype": "Int",
+            "label": "إجمالي المشتركين",
+            "read_only": 1
+        },
+        {
+            "fieldname": "avg_daily_need",
+            "fieldtype": "Float",
+            "label": "الاحتياج اليومي (م³)"
+        },
+        {
+            "fieldname": "sec_gis",
+            "section_break": "البيانات الجغرافية"
+        },
+        {
+            "fieldname": "gis_boundary",
+            "fieldtype": "Code",
+            "label": "حدود المنطقة (GeoJSON)",
+            "options": "JSON"
+        },
+        {
+            "fieldname": "center_lat",
+            "fieldtype": "Float",
+            "label": "خط العرض المركز"
+        },
+        {
+            "fieldname": "center_lng",
+            "fieldtype": "Float",
+            "label": "خط الطول المركز"
+        },
+        {
+            "fieldname": "sec_stats",
+            "section_break": "إحصائيات التوزيع"
+        },
+        {
+            "fieldname": "total_produced",
+            "fieldtype": "Float",
+            "label": "إجمالي الضخ (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_billed",
+            "fieldtype": "Float",
+            "label": "إجمالي الاستهلاك المفوتر (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "loss_m3",
+            "fieldtype": "Float",
+            "label": "الفاقد (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "loss_pct",
+            "fieldtype": "Percent",
+            "label": "نسبة الفاقد",
+            "read_only": 1
+        },
+        {
+            "fieldname": "per_capita",
+            "fieldtype": "Float",
+            "label": "نصيب الفرد (لتر/يوم)",
+            "read_only": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Distribution Area",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

@@ -1,0 +1,39 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 19:25:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "source_type",
+            "fieldtype": "Select",
+            "label": "النوع",
+            "options": "Well\nReservoir\nNetwork Node",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "اسم الأصل/الموقع",
+            "options": "Network Asset",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "is_collected",
+            "fieldtype": "Check",
+            "label": "تم السحب",
+            "default": 0,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "sample_reference",
+            "fieldtype": "Link",
+            "label": "رقم العينة المنشأة",
+            "options": "Lab Sample"
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Lab Sampling Target"
+}

@@ -1,0 +1,103 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:procedure_title",
+    "creation": "2024-03-01 16:00:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "procedure_title",
+            "fieldtype": "Data",
+            "label": "عنوان الإجراء",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "category",
+            "fieldtype": "Select",
+            "label": "التصنيف",
+            "options": "Well Operation\nNetwork Maintenance\nChlorination\nEmergency Response\nPower Switchover",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "frequency",
+            "fieldtype": "Select",
+            "label": "التكرار",
+            "options": "Daily\nWeekly\nMonthly\nQuarterly\nAs Needed"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Active\nUnder Review\nDeprecated",
+            "default": "Active",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "version",
+            "fieldtype": "Data",
+            "label": "الإصدار",
+            "default": "1.0"
+        },
+        {
+            "fieldname": "sec_steps",
+            "section_break": "خطوات الإجراء"
+        },
+        {
+            "fieldname": "steps",
+            "fieldtype": "Table",
+            "label": "الخطوات التفصيلية",
+            "options": "Procedure Step"
+        },
+        {
+            "fieldname": "sec_assets",
+            "section_break": "الأصول المرتبطة"
+        },
+        {
+            "fieldname": "required_assets",
+            "fieldtype": "Table",
+            "label": "المعدات المطلوبة",
+            "options": "Procedure Asset Link"
+        },
+        {
+            "fieldname": "sec_docs",
+            "section_break": "التوثيق"
+        },
+        {
+            "fieldname": "guide_file",
+            "fieldtype": "Attach",
+            "label": "دليل الاستخدام المصور"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات إضافية"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Routine Procedure",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

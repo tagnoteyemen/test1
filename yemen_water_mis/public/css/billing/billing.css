@@ -1,0 +1,267 @@
+/* ============================================================
+   Yemen Water MIS - Billing & Subscriber Module CSS
+   A premium, modern UI for water utility billing management
+   ============================================================ */
+
+/* ---- Billing Summary Card ---- */
+.mis-bill-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.mis-bill-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid #eef0f5;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mis-bill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 134, 171, 0.15);
+}
+
+.mis-bill-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--card-color, #2E86AB);
+}
+
+.mis-bill-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.mis-bill-card .card-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--card-color, #2E86AB);
+    direction: ltr;
+    text-align: right;
+}
+
+.mis-bill-card .card-label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* Card color variants */
+.mis-bill-card.total {
+    --card-color: #2E86AB;
+}
+
+.mis-bill-card.paid {
+    --card-color: #2ECC71;
+}
+
+.mis-bill-card.overdue {
+    --card-color: #E74C3C;
+}
+
+.mis-bill-card.pending {
+    --card-color: #F39C12;
+}
+
+/* ---- Billing Status Badge ---- */
+.mis-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mis-status-badge.Unpaid {
+    background: #FFF3E0;
+    color: #E65100;
+}
+
+.mis-status-badge.Paid {
+    background: #E8F5E9;
+    color: #1B5E20;
+}
+
+.mis-status-badge.Overdue {
+    background: #FFEBEE;
+    color: #B71C1C;
+}
+
+.mis-status-badge.Draft {
+    background: #F5F5F5;
+    color: #616161;
+}
+
+.mis-status-badge.Waived {
+    background: #E3F2FD;
+    color: #0D47A1;
+}
+
+.mis-status-badge.Partially\ Paid {
+    background: #FFF8E1;
+    color: #F57F17;
+}
+
+/* ---- Subscriber Card (in list view) ---- */
+.mis-subscriber-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.mis-subscriber-card:hover {
+    border-color: #2E86AB;
+    box-shadow: 0 4px 16px rgba(46, 134, 171, 0.1);
+}
+
+.mis-subscriber-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2E86AB, #1a5f7a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.mis-subscriber-info .name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #2C3E50;
+}
+
+.mis-subscriber-info .meta {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+}
+
+.mis-subscriber-status {
+    margin-right: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mis-subscriber-status.Connected {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.mis-subscriber-status.Disconnected {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+.mis-subscriber-status.Suspended {
+    background: #FFF3E0;
+    color: #E65100;
+}
+
+/* ---- Meter Reading Quick Entry ---- */
+.mis-meter-entry {
+    background: linear-gradient(135deg, #f0f8ff, #e8f4f8);
+    border: 2px solid #2E86AB;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 16px 0;
+}
+
+.mis-meter-entry h4 {
+    color: #2E86AB;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.mis-meter-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.mis-meter-inputs input {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+    transition: border-color 0.2s;
+}
+
+.mis-meter-inputs input:focus {
+    outline: none;
+    border-color: #2E86AB;
+}
+
+.mis-consumption-display {
+    background: #2E86AB;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.mis-consumption-display small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* ---- Payment Quick Button ---- */
+.mis-pay-btn {
+    background: linear-gradient(135deg, #2ECC71, #27AE60);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.mis-pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+}
+
+/* ---- Revenue Chart Area ---- */
+.mis-revenue-chart {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    margin-top: 16px;
+}

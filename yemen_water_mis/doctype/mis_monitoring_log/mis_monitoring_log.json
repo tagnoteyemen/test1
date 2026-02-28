@@ -1,0 +1,71 @@
+{
+    "doctype": "DocType",
+    "name": "MIS Monitoring Log",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "MON-.YYYY.-"
+        },
+        {
+            "fieldname": "event_type",
+            "fieldtype": "Data",
+            "label": "نوع الحدث",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "logged_at",
+            "fieldtype": "Datetime",
+            "label": "وقت التسجيل",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "logged_by",
+            "fieldtype": "Data",
+            "label": "سجّل بواسطة",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "reference_doctype",
+            "fieldtype": "Link",
+            "label": "مرتبط بـ (DocType)",
+            "options": "DocType"
+        },
+        {
+            "fieldname": "reference_name",
+            "fieldtype": "Dynamic Link",
+            "label": "مرتبط بـ (السجل)",
+            "options": "reference_doctype"
+        },
+        {
+            "fieldname": "sec_data",
+            "fieldtype": "Section Break",
+            "label": "بيانات الحدث"
+        },
+        {
+            "fieldname": "event_data",
+            "fieldtype": "Code",
+            "label": "بيانات JSON",
+            "options": "JSON"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "logged_at",
+    "sort_order": "DESC"
+}

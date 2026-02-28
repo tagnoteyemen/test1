@@ -1,0 +1,24 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 16:20:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "asset_type",
+            "fieldtype": "Select",
+            "label": "نوع الأصل",
+            "options": "Well\nReservoir\nPump\nGenerator\nValve\nSolar Panel",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Data",
+            "label": "الوصف / الاستخدام"
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Procedure Asset Link"
+}

@@ -1,0 +1,91 @@
+{
+    "doctype": "DocType",
+    "name": "Remote Control Log",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "RCL-.YYYY.-"
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "الأصل",
+            "options": "Network Asset",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "command",
+            "fieldtype": "Select",
+            "label": "الأمر",
+            "reqd": 1,
+            "in_list_view": 1,
+            "options": "START_PUMP\nSTOP_PUMP\nOPEN_VALVE\nCLOSE_VALVE\nSTART_GENERATOR\nSTOP_GENERATOR\nSET_FLOW_RATE"
+        },
+        {
+            "fieldname": "command_label",
+            "fieldtype": "Data",
+            "label": "وصف الأمر",
+            "read_only": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Sent\nAcknowledged\nExecuted\nFailed",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "sent_by",
+            "fieldtype": "Link",
+            "label": "أرسل بواسطة",
+            "options": "User",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "sent_at",
+            "fieldtype": "Datetime",
+            "label": "وقت الإرسال"
+        },
+        {
+            "fieldname": "parameters",
+            "fieldtype": "Code",
+            "label": "المعاملات (JSON)",
+            "options": "JSON"
+        },
+        {
+            "fieldname": "response",
+            "fieldtype": "Small Text",
+            "label": "الرد من الجهاز",
+            "read_only": 1
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1
+        }
+    ],
+    "sort_field": "sent_at",
+    "sort_order": "DESC"
+}

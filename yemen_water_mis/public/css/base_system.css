@@ -1,0 +1,97 @@
+
+/* ============================================================
+   Yemen Water MIS - Base System Stylesheet
+   Covers: RTL Arabic, Brand Colors, Mobile Responsiveness
+   ============================================================ */
+
+/* ---- CSS Variables (Design Tokens) ---- */
+:root {
+    --mis-primary:      #2E86AB;   /* Water blue - brand color */
+    --mis-secondary:    #A23B72;   /* UWSS accent */
+    --mis-success:      #2ECC71;
+    --mis-warning:      #F39C12;
+    --mis-danger:       #E74C3C;
+    --mis-bg:           #F4F6F9;
+    --mis-text:         #2C3E50;
+    --mis-border:       #DDE1E7;
+    --mis-font-ar:      'Tajawal', 'Cairo', sans-serif;
+    --mis-font-en:      'Inter', 'Roboto', sans-serif;
+}
+
+/* ---- Global Body (RTL + Arabic Font) ---- */
+body {
+    font-family: var(--mis-font-ar), var(--mis-font-en);
+    background-color: var(--mis-bg);
+    color: var(--mis-text);
+    direction: rtl;
+}
+
+/* ---- Navbar Brand Override ---- */
+.navbar-brand img {
+    max-height: 40px;
+    object-fit: contain;
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--mis-primary), #1a5f7a) !important;
+}
+
+/* ---- Sidebar Highlighting ---- */
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background-color: var(--mis-primary);
+    color: #fff !important;
+    border-radius: 8px;
+}
+
+/* ---- Module Cards (Home Page Tiles) ---- */
+.module-card {
+    border: 1px solid var(--mis-border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(46, 134, 171, 0.2);
+    border-color: var(--mis-primary);
+}
+
+/* ---- Bilingual Labels (AR/EN) ---- */
+.mis-label-ar { font-family: var(--mis-font-ar); font-size: 14px; }
+.mis-label-en { font-family: var(--mis-font-en); font-size: 13px; color: #888; }
+
+/* ---- Status Badges ---- */
+.badge-connected    { background: var(--mis-success); color: #fff; }
+.badge-disconnected { background: var(--mis-danger);  color: #fff; }
+.badge-suspended    { background: var(--mis-warning);  color: #fff; }
+.badge-overdue      { background: var(--mis-danger);   color: #fff; }
+
+/* ---- Mobile Responsive ---- */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .layout-side-section { display: none; }
+    .page-form { padding: 10px; }
+    .form-layout .section-body { padding: 8px 0; }
+    .mis-mobile-banner {
+        background: var(--mis-primary);
+        color: #fff;
+        text-align: center;
+        padding: 6px;
+        font-size: 13px;
+    }
+}
+
+/* ---- Print Formats (Reports) ---- */
+@media print {
+    .no-print { display: none !important; }
+    .mis-report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--mis-primary);
+        margin-bottom: 16px;
+    }
+}

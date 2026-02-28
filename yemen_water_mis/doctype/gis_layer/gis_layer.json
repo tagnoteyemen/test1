@@ -1,0 +1,109 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:layer_name",
+    "creation": "2024-03-01 13:00:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "layer_name",
+            "fieldtype": "Data",
+            "label": "اسم الطبقة",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "layer_type",
+            "fieldtype": "Select",
+            "label": "نوع الطبقة",
+            "options": "VECTOR\nRASTER\nWMS\nWFS\nGEODATABASE",
+            "reqd": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Draft\nProcessing\nActive\nInactive",
+            "default": "Draft",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "source_file",
+            "fieldtype": "Attach",
+            "label": "الملف المصدر (GeoJSON/Shapefile/GPKG)"
+        },
+        {
+            "fieldname": "raster_url",
+            "fieldtype": "Data",
+            "label": "رابط الخريطة النقطية (Raster URL)"
+        },
+        {
+            "fieldname": "geodatabase_url",
+            "fieldtype": "Data",
+            "label": "رابط قاعدة البيانات الجغرافية"
+        },
+        {
+            "fieldname": "wms_url",
+            "fieldtype": "Data",
+            "label": "WMS Server URL"
+        },
+        {
+            "fieldname": "wfs_url",
+            "fieldtype": "Data",
+            "label": "WFS Server URL"
+        },
+        {
+            "fieldname": "sec_break1",
+            "fieldtype": "Section Break",
+            "label": "إحصائيات"
+        },
+        {
+            "fieldname": "feature_count",
+            "fieldtype": "Int",
+            "label": "عدد العناصر",
+            "read_only": 1
+        },
+        {
+            "fieldname": "imported_at",
+            "fieldtype": "Datetime",
+            "label": "تاريخ الاستيراد",
+            "read_only": 1
+        },
+        {
+            "fieldname": "processed_at",
+            "fieldtype": "Datetime",
+            "label": "تاريخ المعالجة",
+            "read_only": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "وصف الطبقة"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "GIS Layer",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

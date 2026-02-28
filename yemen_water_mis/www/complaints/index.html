@@ -1,0 +1,100 @@
+
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm" style="border-radius: 12px; border: none; overflow: hidden;">
+                <div class="card-header bg-primary text-white" style="padding: 20px;">
+                    <h4 class="mb-0">💧 بلاغ عن عطل فني في شبكة المياه</h4>
+                    <p class="mb-0 small">يسعدنا خدمتك، يرجى ملء البيانات التالية بدقة</p>
+                </div>
+                <div class="card-body" style="padding: 30px;">
+                    <form id="complaint-form">
+                        <div class="mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" name="customer_name" class="form-control" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="7xxxxxxxx" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نوع العطل</label>
+                            <select name="complaint_type" class="form-select" required>
+                                <option value="Leakage">تسرب مياه (تهريب)</option>
+                                <option value="No Water">انقطاع المياه</option>
+                                <option value="Broken Pipe">كسر في أنبوب رئيسي</option>
+                                <option value="Meter Issue">عطل في العداد</option>
+                                <option value="Sewage Blockage">انسداد في شبكة الصرف</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">وصف المشكلة</label>
+                            <textarea name="description" class="form-control" rows="4" placeholder="يرجى وصف موقع العطل وحجم المشكلة..."></textarea>
+                        </div>
+                        
+                        <div class="alert alert-info small">
+                            💡 سيتم استخدام موقعك الجغرافي الحالي لتوجيه فرق الصيانة بدقة.
+                            <input type="hidden" name="gis_latitude" id="lat">
+                            <input type="hidden" name="gis_longitude" id="lng">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2" id="submit-btn" style="border-radius: 8px; font-weight: bold;">
+                             🚀 إرسال البلاغ الآن
+                        </button>
+                    </form>
+                    
+                    <div id="success-msg" class="text-center" style="display: none;">
+                        <div style="font-size: 60px; color: #2ecc71;">✅</div>
+                        <h5>نشكرك، تم استلام بلاغك بنجاح!</h5>
+                        <p class="text-muted">رقم البلاغ هو: <strong id="comp-no"></strong></p>
+                        <p>سيقوم فريق الصيانة بالتواصل معك خلال دقائق.</p>
+                        <button class="btn btn-outline-primary mt-3" onclick="location.reload()">بلاغ جديد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Get geolocation
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById('lat').value = position.coords.latitude;
+            document.getElementById('lng').value = position.coords.longitude;
+        });
+    }
+
+    document.getElementById('complaint-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = true;
+        btn.innerText = 'جاري الإرسال...';
+
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+        data.authority = "Aden LC"; // Default for demo
+
+        frappe.call({
+            method: "frappe.client.insert",
+            args: {
+                doc: {
+                    doctype: "Customer Complaint",
+                    ...data,
+                    reported_via: "Web Portal"
+                }
+            },
+            callback: function(r) {
+                if(!r.exc) {
+                    document.getElementById('complaint-form').style.display = 'none';
+                    document.getElementById('success-msg').style.display = 'block';
+                    document.getElementById('comp-no').innerText = r.message.name;
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

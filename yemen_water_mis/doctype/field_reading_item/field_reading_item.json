@@ -1,0 +1,38 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 16:30:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "الأصل (بئر/خزان/عداد)",
+            "options": "Network Asset",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "reading_type",
+            "fieldtype": "Select",
+            "label": "نوع القراءة",
+            "options": "Water Meter\nElectricity Meter\nFuel Level\nPressure Gauge\nVoltage",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "reading_value",
+            "fieldtype": "Float",
+            "label": "القيمة المقروءة",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "time",
+            "fieldtype": "Time",
+            "label": "وقت القراءة",
+            "in_list_view": 1
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Field Reading Item"
+}

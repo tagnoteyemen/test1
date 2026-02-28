@@ -1,0 +1,23 @@
+{
+    "actions": [],
+    "autoname": "field:method_name",
+    "creation": "2024-03-01 19:35:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "method_name",
+            "fieldtype": "Data",
+            "label": "اسم الطريقة",
+            "unique": 1,
+            "reqd": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "شرح الطريقة"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Lab Analysis Method"
+}

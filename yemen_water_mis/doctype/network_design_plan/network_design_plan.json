@@ -1,0 +1,99 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:plan_name",
+    "creation": "2024-03-01 18:15:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "plan_name",
+            "fieldtype": "Data",
+            "label": "اسم المشروع / المخطط",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "contractor",
+            "fieldtype": "Data",
+            "label": "المقاول المنفذ"
+        },
+        {
+            "fieldname": "estimated_cost",
+            "fieldtype": "Currency",
+            "label": "التكلفة التقديرية"
+        },
+        {
+            "fieldname": "start_date",
+            "fieldtype": "Date",
+            "label": "تاريخ البدء المتوقع"
+        },
+        {
+            "fieldname": "end_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الانتهاء المتوقع"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "حالة المخطط",
+            "options": "Draft\nApproved\nIn Progress\nCompleted\nOn Hold",
+            "default": "Draft",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "attachment_gis",
+            "fieldtype": "Attach",
+            "label": "ملف GIS (KML/SHP)"
+        },
+        {
+            "fieldname": "attachment_cad",
+            "fieldtype": "Attach",
+            "label": "مخطط AutoCAD (DWG/PDF)"
+        },
+        {
+            "fieldname": "sec_comparison",
+            "section_break": "مقارنة المخطط بالواقع"
+        },
+        {
+            "fieldname": "implemented_len",
+            "fieldtype": "Float",
+            "label": "الطول المنفذ فعلياً (م)"
+        },
+        {
+            "fieldname": "variance_pct",
+            "fieldtype": "Percent",
+            "label": "نسبة الانحراف",
+            "read_only": 1
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Long Text",
+            "label": "ملاحظات وتبريرات"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Network Design Plan",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

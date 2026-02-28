@@ -1,0 +1,90 @@
+{
+    "doctype": "DocType",
+    "name": "MIS Process Version",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "VER-.YYYY.-"
+        },
+        {
+            "fieldname": "process_name",
+            "fieldtype": "Data",
+            "label": "اسم العملية",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "version_number",
+            "fieldtype": "Int",
+            "label": "رقم الإصدار",
+            "in_list_view": 1,
+            "read_only": 1
+        },
+        {
+            "fieldname": "is_active",
+            "fieldtype": "Check",
+            "label": "الإصدار النشط",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Active\nInactive\nArchived",
+            "default": "Active"
+        },
+        {
+            "fieldname": "created_by",
+            "fieldtype": "Link",
+            "label": "أنشئ بواسطة",
+            "options": "User"
+        },
+        {
+            "fieldname": "created_at",
+            "fieldtype": "Datetime",
+            "label": "تاريخ الإنشاء",
+            "read_only": 1
+        },
+        {
+            "fieldname": "archived_at",
+            "fieldtype": "Datetime",
+            "label": "تاريخ الأرشفة",
+            "read_only": 1
+        },
+        {
+            "fieldname": "sec_data",
+            "fieldtype": "Section Break",
+            "label": "بيانات العملية"
+        },
+        {
+            "fieldname": "process_data",
+            "fieldtype": "Code",
+            "label": "بيانات JSON للعملية",
+            "options": "JSON"
+        },
+        {
+            "fieldname": "change_log",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات التغيير"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "version_number",
+    "sort_order": "DESC"
+}

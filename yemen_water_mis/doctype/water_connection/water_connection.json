@@ -1,0 +1,197 @@
+{
+    "doctype": "DocType",
+    "name": "Water Connection",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "is_submittable": 0,
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "CONN-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "subscriber_name",
+            "fieldtype": "Data",
+            "label": "اسم المشترك",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "branch",
+            "fieldtype": "Link",
+            "label": "الفرع",
+            "options": "Water Branch",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "connection_status",
+            "fieldtype": "Select",
+            "label": "حالة الخط",
+            "options": "Connected\nDisconnected\nSuspended",
+            "default": "Connected",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "meter_number",
+            "fieldtype": "Data",
+            "label": "رقم العداد"
+        },
+        {
+            "fieldname": "meter_type",
+            "fieldtype": "Select",
+            "label": "نوع العداد",
+            "options": "Analog\nDigital\nSmart"
+        },
+        {
+            "fieldname": "connection_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الاشتراك"
+        },
+        {
+            "fieldname": "service_area",
+            "fieldtype": "Data",
+            "label": "منطقة الخدمة"
+        },
+        {
+            "fieldname": "subscriber_category",
+            "fieldtype": "Select",
+            "label": "فئة المشترك",
+            "options": "Residential\nCommercial\nIndustrial\nGovernment\nMosque\nSchool"
+        },
+        {
+            "fieldname": "sec_contact",
+            "fieldtype": "Section Break",
+            "label": "بيانات الاتصال"
+        },
+        {
+            "fieldname": "phone",
+            "fieldtype": "Data",
+            "label": "رقم الهاتف"
+        },
+        {
+            "fieldname": "address",
+            "fieldtype": "Small Text",
+            "label": "العنوان التفصيلي"
+        },
+        {
+            "fieldname": "national_id",
+            "fieldtype": "Data",
+            "label": "رقم الهوية الوطنية"
+        },
+        {
+            "fieldname": "col_break2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "email",
+            "fieldtype": "Data",
+            "label": "البريد الإلكتروني",
+            "options": "Email"
+        },
+        {
+            "fieldname": "whatsapp",
+            "fieldtype": "Data",
+            "label": "واتساب"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات"
+        },
+        {
+            "fieldname": "sec_gis",
+            "fieldtype": "Section Break",
+            "label": "الموقع الجغرافي (GIS)"
+        },
+        {
+            "fieldname": "gis_latitude",
+            "fieldtype": "Float",
+            "label": "خط العرض (Latitude)"
+        },
+        {
+            "fieldname": "gis_longitude",
+            "fieldtype": "Float",
+            "label": "خط الطول (Longitude)"
+        },
+        {
+            "fieldname": "gis_linked",
+            "fieldtype": "Check",
+            "label": "مرتبط بالخريطة",
+            "read_only": 1
+        },
+        {
+            "fieldname": "sec_billing",
+            "fieldtype": "Section Break",
+            "label": "إعدادات الفوترة"
+        },
+        {
+            "fieldname": "tariff_type",
+            "fieldtype": "Select",
+            "label": "نوع التعرفة",
+            "options": "Standard\nTiered\nFlatRate",
+            "default": "Tiered"
+        },
+        {
+            "fieldname": "unit_price",
+            "fieldtype": "Currency",
+            "label": "سعر الوحدة (YER/m³)",
+            "default": 150
+        },
+        {
+            "fieldname": "fixed_charge",
+            "fieldtype": "Currency",
+            "label": "رسوم ثابتة شهرية"
+        },
+        {
+            "fieldname": "billing_cycle",
+            "fieldtype": "Select",
+            "label": "دورة الفوترة",
+            "options": "Monthly\nBimonthly\nQuarterly",
+            "default": "Monthly"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Billing Officer",
+            "read": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

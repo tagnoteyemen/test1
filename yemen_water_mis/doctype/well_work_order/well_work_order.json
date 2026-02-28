@@ -1,0 +1,106 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 14:15:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "is_submittable": 1,
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "WELL-WO-.YYYY.-"
+        },
+        {
+            "fieldname": "well",
+            "fieldtype": "Link",
+            "label": "البئر",
+            "options": "Water Well",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "work_type",
+            "fieldtype": "Select",
+            "label": "نوع العمل",
+            "options": "Pump Raising\nPump Lowering\nMotor Maintenance\nDrilling\nDeepening\nCleaning",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Draft\nApproved\nIn Progress\nCompleted\nCancelled",
+            "default": "Draft",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "scheduled_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الجدولة",
+            "default": "Today"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "assigned_to",
+            "fieldtype": "Link",
+            "label": "المسؤول",
+            "options": "User"
+        },
+        {
+            "fieldname": "priority",
+            "fieldtype": "Select",
+            "label": "الأولوية",
+            "options": "Low\nMedium\nHigh\nCritical",
+            "default": "Medium"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Long Text",
+            "label": "وصف العمل المطلوب"
+        },
+        {
+            "fieldname": "sec_results",
+            "section_break": "نتائج العمل"
+        },
+        {
+            "fieldname": "completion_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الإتمام"
+        },
+        {
+            "fieldname": "work_done",
+            "fieldtype": "Long Text",
+            "label": "ما تم إنجازه"
+        },
+        {
+            "fieldname": "estimated_cost",
+            "fieldtype": "Currency",
+            "label": "التكلفة المتوقعة"
+        },
+        {
+            "fieldname": "actual_cost",
+            "fieldtype": "Currency",
+            "label": "التكلفة الفعلية"
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Well Work Order",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "submit": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

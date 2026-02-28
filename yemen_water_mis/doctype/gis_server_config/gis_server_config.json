@@ -1,0 +1,96 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "field:config_name",
+    "creation": "2024-03-01 13:15:00",
+    "doctype": "DocType",
+    "issingle": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "config_name",
+            "fieldtype": "Data",
+            "label": "اسم الإعداد",
+            "default": "GIS Server Config"
+        },
+        {
+            "fieldname": "host",
+            "fieldtype": "Data",
+            "label": "عنوان خادم GIS (Host)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "port",
+            "fieldtype": "Int",
+            "label": "المنفذ (Port)",
+            "default": 5432
+        },
+        {
+            "fieldname": "db_user",
+            "fieldtype": "Data",
+            "label": "اسم مستخدم قاعدة البيانات"
+        },
+        {
+            "fieldname": "db_password",
+            "fieldtype": "Password",
+            "label": "كلمة مرور قاعدة البيانات"
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "wms_base_url",
+            "fieldtype": "Data",
+            "label": "رابط WMS الأساسي",
+            "description": "مثال: http://gis.uwss-aden.org/geoserver/wms"
+        },
+        {
+            "fieldname": "wfs_base_url",
+            "fieldtype": "Data",
+            "label": "رابط WFS الأساسي",
+            "description": "مثال: http://gis.uwss-aden.org/geoserver/wfs"
+        },
+        {
+            "fieldname": "qgis_portal_url",
+            "fieldtype": "Data",
+            "label": "رابط QGIS Portal",
+            "description": "مثال: http://qgis.uwss-aden.org/portal"
+        },
+        {
+            "fieldname": "sec_break1",
+            "fieldtype": "Section Break",
+            "label": "إعدادات التكامل"
+        },
+        {
+            "fieldname": "sync_interval",
+            "fieldtype": "Select",
+            "label": "فترة المزامنة",
+            "options": "Hourly\nDaily\nManual",
+            "default": "Daily"
+        },
+        {
+            "fieldname": "auto_sync",
+            "fieldtype": "Check",
+            "label": "مزامنة تلقائية مع QGIS Portal",
+            "default": 0
+        },
+        {
+            "fieldname": "last_sync",
+            "fieldtype": "Datetime",
+            "label": "آخر مزامنة",
+            "read_only": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "GIS Server Config",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

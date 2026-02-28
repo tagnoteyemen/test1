@@ -1,0 +1,30 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 16:15:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "step_number",
+            "fieldtype": "Int",
+            "label": "رقم الخطوة",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Data",
+            "label": "الوصف",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "critical",
+            "fieldtype": "Check",
+            "label": "خطوة حرجة",
+            "default": 0
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Procedure Step"
+}

@@ -1,0 +1,218 @@
+{
+    "doctype": "DocType",
+    "name": "Water Billing",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "is_submittable": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "BILL-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "connection",
+            "fieldtype": "Link",
+            "label": "رقم الاشتراك",
+            "options": "Water Connection",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "subscriber_name",
+            "fieldtype": "Data",
+            "label": "اسم المشترك",
+            "fetch_from": "connection.subscriber_name",
+            "read_only": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "billing_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الفاتورة",
+            "reqd": 1,
+            "default": "Today"
+        },
+        {
+            "fieldname": "due_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الاستحقاق"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "حالة الدفع",
+            "options": "Draft\nUnpaid\nPartially Paid\nPaid\nOverdue\nWaived",
+            "default": "Draft",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "month",
+            "fieldtype": "Select",
+            "label": "شهر الاستهلاك",
+            "reqd": 1,
+            "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember"
+        },
+        {
+            "fieldname": "billing_year",
+            "fieldtype": "Int",
+            "label": "السنة"
+        },
+        {
+            "fieldname": "meter_reading",
+            "fieldtype": "Link",
+            "label": "سجل القراءة",
+            "options": "Water Meter Reading"
+        },
+        {
+            "fieldname": "tariff_type",
+            "fieldtype": "Select",
+            "label": "نوع التعرفة",
+            "options": "Standard\nTiered\nFlatRate",
+            "fetch_from": "connection.tariff_type"
+        },
+        {
+            "fieldname": "sec_calc",
+            "fieldtype": "Section Break",
+            "label": "تفاصيل الحساب"
+        },
+        {
+            "fieldname": "previous_reading",
+            "fieldtype": "Float",
+            "label": "القراءة السابقة (م³)"
+        },
+        {
+            "fieldname": "current_reading",
+            "fieldtype": "Float",
+            "label": "القراءة الحالية (م³)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "consumption",
+            "fieldtype": "Float",
+            "label": "الاستهلاك (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "col_break2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "unit_price",
+            "fieldtype": "Currency",
+            "label": "سعر الوحدة (YER/م³)"
+        },
+        {
+            "fieldname": "base_amount",
+            "fieldtype": "Currency",
+            "label": "المبلغ الأساسي",
+            "read_only": 1
+        },
+        {
+            "fieldname": "fixed_charge",
+            "fieldtype": "Currency",
+            "label": "الرسوم الثابتة"
+        },
+        {
+            "fieldname": "discount_percent",
+            "fieldtype": "Percent",
+            "label": "نسبة الخصم"
+        },
+        {
+            "fieldname": "discount_amount",
+            "fieldtype": "Currency",
+            "label": "مبلغ الخصم",
+            "read_only": 1
+        },
+        {
+            "fieldname": "tax_percent",
+            "fieldtype": "Percent",
+            "label": "نسبة الضريبة"
+        },
+        {
+            "fieldname": "tax_amount",
+            "fieldtype": "Currency",
+            "label": "مبلغ الضريبة",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_amount",
+            "fieldtype": "Currency",
+            "label": "إجمالي المبلغ المستحق",
+            "read_only": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "sec_payment",
+            "fieldtype": "Section Break",
+            "label": "سجل المدفوعات"
+        },
+        {
+            "fieldname": "paid_amount",
+            "fieldtype": "Currency",
+            "label": "المبلغ المدفوع",
+            "read_only": 1
+        },
+        {
+            "fieldname": "outstanding_amount",
+            "fieldtype": "Currency",
+            "label": "المبلغ المتبقي",
+            "read_only": 1
+        },
+        {
+            "fieldname": "payment_date",
+            "fieldtype": "Date",
+            "label": "تاريخ آخر دفعة",
+            "read_only": 1
+        },
+        {
+            "fieldname": "payment_method",
+            "fieldtype": "Select",
+            "label": "طريقة الدفع",
+            "options": "\nCash\nBank Transfer\nMobile Money\nCheck"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1,
+            "submit": 1,
+            "cancel": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "submit": 1
+        },
+        {
+            "role": "LWSC Billing Officer",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "submit": 1
+        },
+        {
+            "role": "LWSC Viewer",
+            "read": 1
+        }
+    ],
+    "sort_field": "billing_date",
+    "sort_order": "DESC"
+}

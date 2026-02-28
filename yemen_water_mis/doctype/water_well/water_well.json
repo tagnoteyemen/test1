@@ -1,0 +1,219 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "autoname": "naming_series:",
+    "creation": "2024-03-01 13:00:00",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "WELL-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "well_number",
+            "fieldtype": "Data",
+            "label": "رقم البئر",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "well_name",
+            "fieldtype": "Data",
+            "label": "اسم البئر",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "field",
+            "fieldtype": "Link",
+            "label": "الحقل",
+            "options": "Water Field",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "branch",
+            "fieldtype": "Link",
+            "label": "الفرع",
+            "options": "Water Branch"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Active\nInactive\nMaintenance\nAbandoned\nUnder Construction",
+            "default": "Active",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "drilling_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الحفر"
+        },
+        {
+            "fieldname": "depth_meters",
+            "fieldtype": "Float",
+            "label": "العمق الكلي (م)"
+        },
+        {
+            "fieldname": "well_cover",
+            "fieldtype": "Data",
+            "label": "غطاء البئر"
+        },
+        {
+            "fieldname": "deepening_info",
+            "fieldtype": "Small Text",
+            "label": "بيانات التعميق"
+        },
+        {
+            "fieldname": "avg_production",
+            "fieldtype": "Float",
+            "label": "متوسط الإنتاج (م³/ساعة)"
+        },
+        {
+            "fieldname": "well_condition",
+            "fieldtype": "Small Text",
+            "label": "حالة البئر"
+        },
+        {
+            "fieldname": "sec_gis",
+            "section_break": "الموقع الجغرافي"
+        },
+        {
+            "fieldname": "gis_latitude",
+            "fieldtype": "Float",
+            "label": "خط العرض (Latitude)"
+        },
+        {
+            "fieldname": "gis_longitude",
+            "fieldtype": "Float",
+            "label": "خط الطول (Longitude)"
+        },
+        {
+            "fieldname": "geological_img",
+            "fieldtype": "Attach Image",
+            "label": "الصورة الجيولوجية للبئر"
+        },
+        {
+            "fieldname": "sec_equipment",
+            "section_break": "المعدات والأنظمة"
+        },
+        {
+            "fieldname": "engine",
+            "fieldtype": "Link",
+            "label": "المحرك",
+            "options": "Water Well Engine"
+        },
+        {
+            "fieldname": "pump",
+            "fieldtype": "Link",
+            "label": "المضخة",
+            "options": "Network Asset",
+            "description": "يجب أن يكون نوع الأصل: Pump"
+        },
+        {
+            "fieldname": "generator",
+            "fieldtype": "Link",
+            "label": "المولد",
+            "options": "Network Asset",
+            "description": "يجب أن يكون نوع الأصل: Generator"
+        },
+        {
+            "fieldname": "col_break2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "control_panel",
+            "fieldtype": "Link",
+            "label": "لوحة التحكم",
+            "options": "Network Asset"
+        },
+        {
+            "fieldname": "water_meter",
+            "fieldtype": "Link",
+            "label": "عداد المياه",
+            "options": "Network Asset"
+        },
+        {
+            "fieldname": "elec_meter",
+            "fieldtype": "Link",
+            "label": "عداد الكهرباء",
+            "options": "Network Asset"
+        },
+        {
+            "fieldname": "energy_source",
+            "fieldtype": "Select",
+            "label": "مصدر الطاقة",
+            "options": "Grid\nGenerator\nSolar\nHybrid"
+        },
+        {
+            "fieldname": "lifting_pipes",
+            "fieldtype": "Small Text",
+            "label": "أنابيب الرفع"
+        },
+        {
+            "fieldname": "cables",
+            "fieldtype": "Small Text",
+            "label": "بيانات الكابلات"
+        },
+        {
+            "fieldname": "sec_layers",
+            "section_break": "الطبقات الجيولوجية"
+        },
+        {
+            "fieldname": "layers",
+            "fieldtype": "Table",
+            "label": "طبقات البئر",
+            "options": "Water Well Layer"
+        },
+        {
+            "fieldname": "sec_performance",
+            "section_break": "إحصائيات الأداء"
+        },
+        {
+            "fieldname": "design_capacity_m3_day",
+            "fieldtype": "Float",
+            "label": "الطاقة التصميمية (م³/يوم)"
+        },
+        {
+            "fieldname": "current_output_m3_day",
+            "fieldtype": "Float",
+            "label": "الإنتاج الحالي (م³/يوم)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "m3_cost",
+            "fieldtype": "Currency",
+            "label": "تكلفة الإنتاج (للمتر المكعب)",
+            "read_only": 1
+        }
+    ],
+    "module": "Yemen Water MIS",
+    "name": "Water Well",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

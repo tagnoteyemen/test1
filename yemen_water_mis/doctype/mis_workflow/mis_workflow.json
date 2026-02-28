@@ -1,0 +1,119 @@
+{
+    "doctype": "DocType",
+    "name": "MIS Workflow",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "WF-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "workflow_title",
+            "fieldtype": "Data",
+            "label": "عنوان سير العمل",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "workflow_status",
+            "fieldtype": "Select",
+            "label": "الحالة",
+            "options": "Draft\nIn Progress\nOverdue\nCompleted\nCancelled",
+            "default": "Draft",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "due_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الاستحقاق"
+        },
+        {
+            "fieldname": "responsible_user",
+            "fieldtype": "Link",
+            "label": "المسؤول",
+            "options": "User"
+        },
+        {
+            "fieldname": "auto_advance",
+            "fieldtype": "Check",
+            "label": "تقدم تلقائي عند اكتمال الشروط",
+            "default": 0
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "workflow_type",
+            "fieldtype": "Select",
+            "label": "نوع سير العمل",
+            "options": "Billing Approval\nConnection Request\nDisconnection\nMaintenance\nReport Approval\nCustom"
+        },
+        {
+            "fieldname": "priority",
+            "fieldtype": "Select",
+            "label": "الأولوية",
+            "options": "Low\nMedium\nHigh\nCritical",
+            "default": "Medium"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "الوصف"
+        },
+        {
+            "fieldname": "sec_steps",
+            "fieldtype": "Section Break",
+            "label": "خطوات سير العمل"
+        },
+        {
+            "fieldname": "steps",
+            "fieldtype": "Table",
+            "label": "الخطوات",
+            "options": "MIS Workflow Step"
+        },
+        {
+            "fieldname": "sec_checklist",
+            "fieldtype": "Section Break",
+            "label": "قائمة المتطلبات (Checklist)"
+        },
+        {
+            "fieldname": "checklist",
+            "fieldtype": "Table",
+            "label": "شروط الإتمام",
+            "options": "MIS Workflow Checklist Item"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1,
+            "submit": 1,
+            "cancel": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "submit": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

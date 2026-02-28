@@ -1,0 +1,36 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "creation": "2024-03-01 14:00:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "depth_from",
+            "fieldtype": "Float",
+            "label": "من عمق (م)",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "depth_to",
+            "fieldtype": "Float",
+            "label": "إلى عمق (م)",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "layer_type",
+            "fieldtype": "Data",
+            "label": "نوع الطبقة / التربة",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "الوصف الجيولوجي"
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Water Well Layer"
+}

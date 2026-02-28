@@ -1,0 +1,38 @@
+{
+    "actions": [],
+    "creation": "2024-03-01 15:30:00",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "valve",
+            "fieldtype": "Link",
+            "label": "المحبس",
+            "options": "Network Asset",
+            "in_list_view": 1,
+            "description": "يجب أن يكون نوعه Valve"
+        },
+        {
+            "fieldname": "operation_type",
+            "fieldtype": "Select",
+            "label": "نوع العملية",
+            "options": "Open\nClose",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "operation_time",
+            "fieldtype": "Datetime",
+            "label": "وقت التنفيذ",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Data",
+            "label": "ملاحظات"
+        }
+    ],
+    "istable": 1,
+    "module": "Yemen Water MIS",
+    "name": "Distribution Valve Link"
+}

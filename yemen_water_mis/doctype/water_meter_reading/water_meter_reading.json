@@ -1,0 +1,115 @@
+{
+    "doctype": "DocType",
+    "name": "Water Meter Reading",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "READ-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "connection",
+            "fieldtype": "Link",
+            "label": "رقم الاشتراك",
+            "options": "Water Connection",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "reading_date",
+            "fieldtype": "Date",
+            "label": "تاريخ القراءة",
+            "reqd": 1,
+            "in_list_view": 1,
+            "default": "Today"
+        },
+        {
+            "fieldname": "reading_month",
+            "fieldtype": "Select",
+            "label": "الشهر",
+            "reqd": 1,
+            "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember"
+        },
+        {
+            "fieldname": "reading_year",
+            "fieldtype": "Int",
+            "label": "السنة",
+            "reqd": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "previous_reading",
+            "fieldtype": "Float",
+            "label": "القراءة السابقة (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "current_reading",
+            "fieldtype": "Float",
+            "label": "القراءة الحالية (م³)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "consumption",
+            "fieldtype": "Float",
+            "label": "الاستهلاك (م³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "reader_name",
+            "fieldtype": "Data",
+            "label": "اسم قارئ العداد"
+        },
+        {
+            "fieldname": "sec_notes",
+            "fieldtype": "Section Break",
+            "label": "ملاحظات"
+        },
+        {
+            "fieldname": "reading_image",
+            "fieldtype": "Attach Image",
+            "label": "صورة العداد"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات القراءة"
+        },
+        {
+            "fieldname": "anomaly",
+            "fieldtype": "Check",
+            "label": "قراءة شاذة (تحتاج مراجعة)"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "LWSC Billing Officer",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "reading_date",
+    "sort_order": "DESC"
+}

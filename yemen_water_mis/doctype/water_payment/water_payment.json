@@ -1,0 +1,95 @@
+{
+    "doctype": "DocType",
+    "name": "Water Payment",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "is_submittable": 1,
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "PAY-.YYYY.-",
+            "reqd": 1
+        },
+        {
+            "fieldname": "bill",
+            "fieldtype": "Link",
+            "label": "الفاتورة",
+            "options": "Water Billing",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "connection",
+            "fieldtype": "Link",
+            "label": "رقم الاشتراك",
+            "options": "Water Connection",
+            "fetch_from": "bill.connection",
+            "read_only": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "payment_date",
+            "fieldtype": "Date",
+            "label": "تاريخ الدفع",
+            "reqd": 1,
+            "default": "Today",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "amount",
+            "fieldtype": "Currency",
+            "label": "المبلغ المدفوع",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "payment_method",
+            "fieldtype": "Select",
+            "label": "طريقة الدفع",
+            "reqd": 1,
+            "options": "Cash\nBank Transfer\nMobile Money\nCheck"
+        },
+        {
+            "fieldname": "received_by",
+            "fieldtype": "Link",
+            "label": "استلم بواسطة",
+            "options": "User"
+        },
+        {
+            "fieldname": "reference_number",
+            "fieldtype": "Data",
+            "label": "رقم المرجع / الإيصال"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "submit": 1,
+            "cancel": 1
+        },
+        {
+            "role": "LWSC Billing Officer",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "submit": 1
+        }
+    ],
+    "sort_field": "payment_date",
+    "sort_order": "DESC"
+}

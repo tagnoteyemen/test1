@@ -1,0 +1,102 @@
+{
+    "doctype": "DocType",
+    "name": "Energy Consumption",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "ENERGY-.YYYY.-"
+        },
+        {
+            "fieldname": "reference_type",
+            "fieldtype": "Select",
+            "label": "نوع المرجع",
+            "options": "Water Well\nPump Station\nReservoir",
+            "reqd": 1
+        },
+        {
+            "fieldname": "reference_name",
+            "fieldtype": "Data",
+            "label": "اسم المرجع",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "authority",
+            "fieldtype": "Link",
+            "label": "المؤسسة",
+            "options": "Water Authority",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "reading_date",
+            "fieldtype": "Date",
+            "label": "تاريخ القراءة",
+            "reqd": 1,
+            "default": "Today",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "output_m3",
+            "fieldtype": "Float",
+            "label": "الإنتاج (م³)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "fuel_liters",
+            "fieldtype": "Float",
+            "label": "الوقود المستهلك (لتر)"
+        },
+        {
+            "fieldname": "electricity_kwh",
+            "fieldtype": "Float",
+            "label": "الكهرباء المستهلكة (كيلوواط/ساعة)"
+        },
+        {
+            "fieldname": "specific_energy",
+            "fieldtype": "Float",
+            "label": "الطاقة النوعية (kWh/m³)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "operating_hours",
+            "fieldtype": "Float",
+            "label": "ساعات التشغيل"
+        },
+        {
+            "fieldname": "logged_by",
+            "fieldtype": "Link",
+            "label": "سُجل بواسطة",
+            "options": "User"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "ملاحظات"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "reading_date",
+    "sort_order": "DESC"
+}

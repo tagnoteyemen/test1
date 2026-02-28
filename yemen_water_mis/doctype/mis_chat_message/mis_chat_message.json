@@ -1,0 +1,89 @@
+{
+    "doctype": "DocType",
+    "name": "MIS Chat Message",
+    "module": "Yemen Water MIS",
+    "autoname": "naming_series:",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "سلسلة الترقيم",
+            "options": "CHAT-.YYYY.-"
+        },
+        {
+            "fieldname": "sender",
+            "fieldtype": "Link",
+            "label": "المرسل",
+            "options": "User",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "sender_name",
+            "fieldtype": "Data",
+            "label": "اسم المرسل",
+            "fetch_from": "sender.full_name",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "sent_at",
+            "fieldtype": "Datetime",
+            "label": "وقت الإرسال",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "col_break1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "reference_doctype",
+            "fieldtype": "Link",
+            "label": "مرتبط بـ (DocType)",
+            "options": "DocType"
+        },
+        {
+            "fieldname": "reference_name",
+            "fieldtype": "Dynamic Link",
+            "label": "مرتبط بـ (السجل)",
+            "options": "reference_doctype"
+        },
+        {
+            "fieldname": "sec_msg",
+            "fieldtype": "Section Break",
+            "label": "الرسالة"
+        },
+        {
+            "fieldname": "message",
+            "fieldtype": "Long Text",
+            "label": "نص الرسالة"
+        },
+        {
+            "fieldname": "attachment",
+            "fieldtype": "Attach",
+            "label": "مرفق"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "LWSC Authority Admin",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "LWSC Branch Manager",
+            "read": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "sent_at",
+    "sort_order": "DESC"
+}
